@@ -47,7 +47,7 @@ class MainActivity : Activity() {
             typeface = android.graphics.Typeface.DEFAULT_BOLD
         }
         page.addView(title)
-        page.addView(text("vivo X200s · OriginOS 6 设置引导版", 14f, 0xFF607168))
+        page.addView(text("vivo X200s · OriginOS 6 设置引导版", 14f, 0xFF607168.toInt()))
         page.addView(space(16))
         val summary = TextView(this).apply {
             text = "已完成 ${guides.count { prefs.getBoolean(it.id, false) }} / ${guides.size} 项\n本应用只提供本地引导，不会自动修改系统设置。"
@@ -64,11 +64,11 @@ class MainActivity : Activity() {
                 setPadding(dp(16), dp(14), dp(16), dp(14))
                 setBackgroundColor(0xFFFFFFFF.toInt())
             }
-            card.addView(text(guide.title, 18f, 0xFF173B2E, true))
+            card.addView(text(guide.title, 18f, 0xFF173B2E.toInt(), true))
             card.addView(space(5))
-            card.addView(text(guide.description, 14f, 0xFF58665F))
+            card.addView(text(guide.description, 14f, 0xFF58665F.toInt()))
             card.addView(space(8))
-            card.addView(text("操作建议：${guide.steps}", 14f, 0xFF303A35))
+            card.addView(text("操作建议：${guide.steps}", 14f, 0xFF303A35.toInt()))
             card.addView(space(10))
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -94,7 +94,7 @@ class MainActivity : Activity() {
             page.addView(card, lp)
         }
         page.addView(space(8))
-        page.addView(text("安全提示：不同 OriginOS 版本的菜单名称可能不同。关闭前请确认选项含义；不要停用电话、短信、系统桌面、系统更新或安全相关组件。完成勾选只代表你已检查，不代表广告已被全部屏蔽。", 13f, 0xFF7A5140))
+        page.addView(text("安全提示：不同 OriginOS 版本的菜单名称可能不同。关闭前请确认选项含义；不要停用电话、短信、系统桌面、系统更新或安全相关组件。完成勾选只代表你已检查，不代表广告已被全部屏蔽。", 13f, 0xFF7A5140.toInt()))
         page.addView(space(12))
         page.addView(Button(this).apply {
             text = "清除本机完成记录"
